@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css" />
+    <script type="module" src="https://pyscript.net/releases/2024.3.1/core.js"></script>
+    <title>Classmates List Tracker</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f3e8ff; padding: 20px; transition: background-color 0.3s ease; }
+        .container { max-width: 600px; margin: 0 auto; background: #faf5ff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 12px rgba(126, 58, 237, 0.15); transition: box-shadow 0.3s ease; }
+        h1 { color: #6d28d9; font-size: 28px; margin-top: 0; transition: color 0.3s ease; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; color: #7c3aed; font-weight: 500; font-size: 14px; transition: color 0.3s ease; }
+        input { width: 100%; padding: 10px 12px; border: 2px solid #e9d5ff; border-radius: 6px; font-size: 14px; font-family: inherit; transition: border-color 0.3s ease, box-shadow 0.3s ease; background: #fff; }
+        input:focus { outline: none; border-color: #a78bfa; box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1); }
+        .button-container { display: flex; gap: 12px; margin-bottom: 25px; }
+        button { flex: 1; padding: 11px; background-color: #8b5cf6; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 600; transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease; }
+        button:hover { background-color: #7c3aed; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(126, 58, 237, 0.3); }
+        button:active { transform: translateY(0); }
+        .output-section { background-color: #ede9fe; border-radius: 8px; padding: 18px; border: 1px solid #e9d5ff; transition: background-color 0.3s ease; }
+        .output-title { color: #6d28d9; font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+        .classmate-item { background: #fff; padding: 12px 14px; margin-bottom: 8px; border-radius: 6px; color: #5b21b6; border: 1px solid #ddd6fe; font-size: 14px; transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease; }
+        .classmate-item:hover { background: #faf5ff; transform: translateX(4px); box-shadow: 0 2px 8px rgba(126, 58, 237, 0.1); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Classmates List Tracker</h1>
+        
+        <form>
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="section">Section</label>
+                <input type="text" id="section" name="section" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="favorite_subject">Favorite Subject</label>
+                <input type="text" id="favorite_subject" name="favorite_subject" required>
+            </div>
+            
+            <div class="button-container">
+                <button type="button" py-click="add_classmate">Add Classmate</button>
+                <button type="button" py-click="show_list">Show List</button>
+            </div>
+        </form>
+        
+        <div class="output-section">
+            <div class="output-title">Classmate List</div>
+            <div id="output">
+                <div class="classmate-item"></div>
+            </div>
+        </div>
+    </div>
+    <script type="py" src="main.py"></script> 
+</body>
+</html>
